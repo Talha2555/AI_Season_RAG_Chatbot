@@ -4,11 +4,11 @@
   /* Systemic Theme Colors & Gradient Tokens */
   --color-accent-cyan: #38bdf8;
   --color-accent-indigo: #6366f1;
-  --color-accent-violet: #a855f7;
-  --color-accent-emerald: #34d399;
-  --color-background: #090d16;
-  --color-surface: #0f131c;
-  --color-card-bg: #111726;
+  --color-accent-violet: #8B5CF6;
+  --color-accent-emerald: #10b981;
+  --color-background: #F4F6FB;
+  --color-surface: #ffffff;
+  --color-card-bg: rgba(255, 255, 255, 0.7);
   
   --font-geist: "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }
@@ -18,8 +18,8 @@
 }
 
 body {
-  background-color: #090d16;
-  color: #f8fafc;
+  background-color: #F4F6FB;
+  color: #0F172A;
   font-family: var(--font-geist);
   margin: 0;
   padding: 0;
@@ -36,54 +36,59 @@ body {
 
 /* Systemic Accent Gradients, Glows, and Typography Tokens */
 .accent-gradient-bg {
-  background: linear-gradient(135deg, var(--color-accent-cyan) 0%, var(--color-accent-indigo) 50%, var(--color-accent-violet) 100%);
+  background: linear-gradient(135deg, #8B5CF6 0%, #6366F1 50%, #3B82F6 100%);
 }
 
 .accent-text-gradient {
-  background: linear-gradient(90deg, var(--color-accent-cyan) 0%, var(--color-accent-indigo) 55%, var(--color-accent-violet) 100%);
+  background: linear-gradient(90deg, #8B5CF6 0%, #6366F1 50%, #3B82F6 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
 .accent-glow-ring {
-  box-shadow: 0 0 22px -3px rgba(99, 102, 241, 0.55), 0 0 12px -2px rgba(56, 189, 248, 0.45);
+  box-shadow: 0 0 20px -3px rgba(139, 92, 246, 0.35), 0 0 12px -2px rgba(59, 130, 246, 0.25);
 }
 
 .accent-btn-primary {
-  background: linear-gradient(135deg, #4f46e5 0%, #7e22ce 100%);
-  border: 1px solid rgba(168, 85, 247, 0.45);
-  box-shadow: 0 4px 18px -3px rgba(126, 34, 206, 0.5);
+  background: linear-gradient(135deg, #7c3aed 0%, #4f46e5 100%);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  box-shadow: 0 4px 18px -3px rgba(124, 58, 237, 0.35);
   transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .accent-btn-primary:hover:not(:disabled) {
-  background: linear-gradient(135deg, #4338ca 0%, #6b21a8 100%);
-  box-shadow: 0 6px 24px -2px rgba(168, 85, 247, 0.65), 0 0 15px rgba(56, 189, 248, 0.4);
+  background: linear-gradient(135deg, #6d28d9 0%, #4338ca 100%);
+  box-shadow: 0 6px 22px -2px rgba(124, 58, 237, 0.5), 0 0 15px rgba(59, 130, 246, 0.35);
   transform: translateY(-1.5px);
 }
 
 .accent-tab-active {
-  background: linear-gradient(90deg, rgba(56, 189, 248, 0.15) 0%, rgba(99, 102, 241, 0.2) 100%);
-  border: 1px solid rgba(168, 85, 247, 0.45);
-  box-shadow: 0 0 14px rgba(99, 102, 241, 0.3);
+  background: linear-gradient(90deg, rgba(139, 92, 246, 0.15) 0%, rgba(59, 130, 246, 0.15) 100%);
+  border: 1px solid rgba(139, 92, 246, 0.35);
+  box-shadow: 0 0 14px rgba(139, 92, 246, 0.2);
 }
 
 .accent-badge-glow {
-  background: linear-gradient(90deg, rgba(56, 189, 248, 0.12) 0%, rgba(168, 85, 247, 0.15) 100%);
-  border: 1px solid rgba(99, 102, 241, 0.4);
-  box-shadow: 0 0 12px rgba(99, 102, 241, 0.25);
+  background: linear-gradient(90deg, rgba(139, 92, 246, 0.12) 0%, rgba(59, 130, 246, 0.15) 100%);
+  border: 1px solid rgba(139, 92, 246, 0.35);
+  box-shadow: 0 0 12px rgba(139, 92, 246, 0.2);
 }
 
 /* Sleek chat card container styling */
 .matrix-card {
-  background-color: #111726;
-  border: 1px solid rgba(51, 65, 85, 0.6);
+  background-color: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  box-shadow: 0 10px 25px -5px rgba(226, 232, 240, 0.6), 0 4px 10px -6px rgba(226, 232, 240, 0.5);
+  border-radius: 1rem;
   transition: all 0.25s ease-in-out;
 }
 
 .matrix-card:hover {
-  border-color: rgba(168, 85, 247, 0.55);
-  box-shadow: 0 12px 35px -10px rgba(0, 0, 0, 0.8), 0 0 25px -5px rgba(99, 102, 241, 0.25);
+  border-color: rgba(139, 92, 246, 0.45);
+  box-shadow: 0 15px 35px -5px rgba(203, 213, 225, 0.8), 0 0 20px -5px rgba(139, 92, 246, 0.25);
   transform: translateY(-2px);
 }
 
@@ -136,7 +141,7 @@ body {
   top: 0;
   bottom: 0;
   width: 3px;
-  background: linear-gradient(180deg, var(--color-accent-cyan) 0%, var(--color-accent-indigo) 50%, var(--color-accent-violet) 100%);
+  background: linear-gradient(180deg, #8B5CF6 0%, #6366f1 50%, #3B82F6 100%);
   z-index: 10;
 }
 

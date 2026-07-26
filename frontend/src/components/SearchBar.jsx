@@ -25,8 +25,8 @@ export default function SearchBar({ activeQuery, onSearch, isLoading }) {
   return (
     <section className="w-full max-w-3xl mx-auto px-2">
       <form onSubmit={handleSubmit} className="relative group">
-        <div className="relative flex items-center rounded-2xl bg-[#111726]/90 border border-slate-700/80 group-focus-within:border-indigo-500/80 shadow-xl shadow-black/40 transition-all duration-300 overflow-hidden pl-12 pr-2.5 py-1.5">
-          <span className="material-symbols-outlined absolute left-4 text-slate-400 group-focus-within:text-indigo-400 transition-colors text-xl" data-icon="search">
+        <div className="relative flex items-center rounded-2xl bg-white/70 backdrop-blur-md border border-white/80 group-focus-within:border-violet-400 shadow-lg shadow-slate-200/50 transition-all duration-300 overflow-hidden pl-12 pr-2.5 py-1.5">
+          <span className="material-symbols-outlined absolute left-4 text-slate-400 group-focus-within:text-violet-600 transition-colors text-xl" data-icon="search">
             search
           </span>
           
@@ -36,7 +36,7 @@ export default function SearchBar({ activeQuery, onSearch, isLoading }) {
             onChange={(e) => setInputVal(e.target.value)}
             disabled={isLoading}
             placeholder="Ask a target question to compare 6-Way RAG matrix outputs..."
-            className="w-full bg-transparent text-slate-100 text-sm md:text-base py-2.5 pr-2 focus:outline-none placeholder-slate-500 font-normal"
+            className="w-full bg-transparent text-slate-900 text-sm md:text-base py-2.5 pr-2 focus:outline-none placeholder-slate-400 font-normal"
           />
 
           <button
@@ -61,8 +61,8 @@ export default function SearchBar({ activeQuery, onSearch, isLoading }) {
       
       {/* Aligned Sample Prompt Chips with Systemic Theme Highlights */}
       <div className="flex flex-wrap items-center gap-2 mt-3.5 px-1 text-xs">
-        <span className="text-slate-400 font-semibold text-[11px] uppercase tracking-wider flex items-center gap-1 mr-1">
-          <span className="material-symbols-outlined text-[14px] text-cyan-400" data-icon="tips_and_updates">tips_and_updates</span>
+        <span className="text-slate-500 font-semibold text-[11px] uppercase tracking-wider flex items-center gap-1 mr-1">
+          <span className="material-symbols-outlined text-[14px] text-violet-600" data-icon="tips_and_updates">tips_and_updates</span>
           Examples:
         </span>
         {SAMPLE_PROMPTS.map((prompt, idx) => (
@@ -72,8 +72,8 @@ export default function SearchBar({ activeQuery, onSearch, isLoading }) {
             disabled={isLoading}
             className={`px-3 py-1 rounded-full border text-[12px] transition-all cursor-pointer truncate max-w-[240px] md:max-w-none ${
               activeQuery === prompt
-                ? "accent-tab-active text-indigo-200 font-bold shadow-xs"
-                : "bg-slate-900/80 border-slate-800 text-slate-400 hover:text-slate-200 hover:border-slate-700 hover:bg-slate-800/80"
+                ? "accent-tab-active text-violet-900 font-bold shadow-sm"
+                : "bg-white/70 backdrop-blur-sm border-white/80 text-slate-600 hover:text-slate-900 hover:border-violet-300 hover:bg-white/90 shadow-2xs"
             }`}
           >
             "{prompt}"

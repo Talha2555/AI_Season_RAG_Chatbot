@@ -14,18 +14,18 @@ export default function MatrixGrid({ matrixResults, isLoading, activeQuery, onSe
     : Infinity;
 
   return (
-    <main className="flex-1 overflow-y-auto custom-scrollbar bg-[#090d16] flex flex-col p-5 md:p-8">
+    <main className="flex-1 overflow-y-auto custom-scrollbar bg-transparent flex flex-col p-5 md:p-8">
       <div className="max-w-[1400px] mx-auto w-full flex-1 flex flex-col pt-2 md:pt-4">
         
         {/* Streamlined Chat-First Prompt Hero Area with Systemic Accent Badge */}
         <div className="mb-8 w-full flex flex-col items-center justify-center text-center">
           <div className="mb-3">
-            <span className="px-3 py-1 rounded-full text-[11px] font-mono font-bold uppercase tracking-widest accent-badge-glow text-indigo-200 inline-flex items-center gap-2 shadow-sm">
-              <span className="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
+            <span className="px-3 py-1 rounded-full text-[11px] font-mono font-bold uppercase tracking-widest accent-badge-glow text-violet-900 inline-flex items-center gap-2 shadow-sm">
+              <span className="w-2 h-2 rounded-full bg-violet-600 animate-pulse"></span>
               6-WAY RAG COMPARISON MATRIX
             </span>
           </div>
-          <h1 className="text-2xl md:text-3xl font-extrabold text-slate-100 mb-4 tracking-tight">
+          <h1 className="text-2xl md:text-3xl font-extrabold text-slate-900 mb-4 tracking-tight">
             Compare Pipeline Precision with <span className="accent-text-gradient font-black">Multi-Retrieval AI</span>
           </h1>
           <SearchBar 
@@ -36,24 +36,24 @@ export default function MatrixGrid({ matrixResults, isLoading, activeQuery, onSe
         </div>
 
         {/* Compact Status Indicator Bar */}
-        <div className="mb-5 flex flex-wrap justify-between items-center text-xs text-slate-400 border-b border-slate-800/80 pb-3 px-1 gap-2">
+        <div className="mb-5 flex flex-wrap justify-between items-center text-xs text-slate-500 border-b border-slate-200/80 pb-3 px-1 gap-2">
           <div className="flex items-center gap-2 truncate">
             <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Target Query:</span>
-            <span className="font-mono text-indigo-300 font-semibold truncate max-w-md md:max-w-xl" title={activeQuery}>
+            <span className="font-mono text-violet-700 font-bold truncate max-w-md md:max-w-xl" title={activeQuery}>
               "{activeQuery || "When are office hours?"}"
             </span>
           </div>
 
           <div className="flex items-center gap-3 shrink-0">
             {totalLatencyMs > 0 && !isCardLoading && (
-              <span className="text-emerald-400 font-semibold flex items-center gap-1 bg-emerald-950/40 px-2.5 py-0.5 rounded-full border border-emerald-500/30">
+              <span className="text-emerald-700 font-semibold flex items-center gap-1 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">
                 <span className="material-symbols-outlined text-[14px]" data-icon="timer">timer</span>
                 Total Latency: {totalLatencyMs} ms
               </span>
             )}
             {executionMode && (
               <span className={`px-2.5 py-0.5 rounded-full text-[11px] font-semibold border ${
-                executionMode.includes("mock") ? "bg-purple-950/40 text-purple-300 border-purple-500/30" : "bg-indigo-950/40 text-indigo-300 border-indigo-500/30"
+                executionMode.includes("mock") ? "bg-purple-50 text-slate-800 border-purple-200" : "bg-sky-50 text-slate-800 border-sky-200"
               }`}>
                 Engine: {executionMode === "mock_inference" ? "Mock Mode" : "Groq Llama-3.1-8B"}
               </span>
@@ -63,10 +63,10 @@ export default function MatrixGrid({ matrixResults, isLoading, activeQuery, onSe
 
         {/* Error Boundary Banner */}
         {error && (
-          <div className="mb-6 p-4 rounded-xl bg-red-950/60 text-red-200 border border-red-800/80 flex items-center gap-3 shadow-md">
-            <span className="material-symbols-outlined text-2xl text-red-400 shrink-0" data-icon="error">error</span>
+          <div className="mb-6 p-4 rounded-xl bg-red-50 text-red-800 border border-red-200 flex items-center gap-3 shadow-md">
+            <span className="material-symbols-outlined text-2xl text-red-600 shrink-0" data-icon="error">error</span>
             <div className="text-xs">
-              <span className="font-bold block text-red-300">Evaluation Interrupted</span>
+              <span className="font-bold block text-red-900">Evaluation Interrupted</span>
               <p className="opacity-90 leading-relaxed mt-0.5">{error}</p>
             </div>
           </div>
@@ -89,9 +89,9 @@ export default function MatrixGrid({ matrixResults, isLoading, activeQuery, onSe
         </div>
 
         {/* Minimal Footer */}
-        <footer className="mt-auto pt-6 border-t border-slate-800/60 text-center text-[11px] text-slate-500 flex flex-wrap justify-between items-center px-2">
+        <footer className="mt-auto pt-6 border-t border-slate-200/80 text-center text-[11px] text-slate-500 flex flex-wrap justify-between items-center px-2">
           <span>AI Season Knowledge Assistant — 6-Way RAG Comparison</span>
-          <span className="font-mono text-slate-400">Theme: Lumina Plasma (#090d16)</span>
+          <span className="font-mono text-slate-500">Theme: Light Glassmorphism (#F4F6FB)</span>
         </footer>
 
       </div>
