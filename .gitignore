@@ -1,0 +1,43 @@
+# Secrets & Environment Files
+.env
+.env.*
+!.env.example
+*.local
+.env.production
+.env.development
+
+# Python Virtual Environment & Bytecode
+backend/.venv/
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.pytest_cache/
+
+# Local Vector Database Storage (ChromaDB Indexes)
+backend/chroma_recursive/
+backend/chroma_character/
+backend/chroma_token/
+chroma_recursive/
+chroma_character/
+chroma_token/
+chroma_*/
+
+# Node Dependencies & Frontend Build Outputs
+frontend/node_modules/
+node_modules/
+frontend/dist/
+dist/
+build/
+.vite/
+
+# System Files & Logs
+.DS_Store
+Thumbs.db
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*

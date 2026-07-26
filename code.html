@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AI Season RAG Comparison Matrix</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/geist@1.3.0/dist/fonts.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary": "#d0bcff",
+                    "surface-container-lowest": "#0a0e17",
+                    "tertiary-fixed": "#e9ddff",
+                    "surface-container-highest": "#31353f",
+                    "on-secondary-fixed": "#002113",
+                    "on-tertiary-fixed": "#23005c",
+                    "surface-container": "#1c1f29",
+                    "surface-dim": "#0f131c",
+                    "secondary": "#4edea3",
+                    "surface-bright": "#353943",
+                    "secondary-fixed": "#6ffbbe",
+                    "primary-fixed-dim": "#c0c1ff",
+                    "surface-variant": "#31353f",
+                    "on-tertiary": "#3c0091",
+                    "secondary-fixed-dim": "#4edea3",
+                    "outline-variant": "#464554",
+                    "surface-container-high": "#262a34",
+                    "primary": "#c0c1ff",
+                    "inverse-surface": "#dfe2ef",
+                    "on-secondary-container": "#00311f",
+                    "primary-fixed": "#e1e0ff",
+                    "on-primary": "#1000a9",
+                    "on-error-container": "#ffdad6",
+                    "tertiary-fixed-dim": "#d0bcff",
+                    "on-surface": "#dfe2ef",
+                    "surface-container-low": "#181b25",
+                    "inverse-on-surface": "#2c303a",
+                    "on-primary-container": "#0d0096",
+                    "error": "#ffb4ab",
+                    "on-primary-fixed": "#07006c",
+                    "on-tertiary-container": "#340080",
+                    "background": "#0f131c",
+                    "on-background": "#dfe2ef",
+                    "on-primary-fixed-variant": "#2f2ebe",
+                    "outline": "#908fa0",
+                    "on-secondary-fixed-variant": "#005236",
+                    "tertiary-container": "#a078ff",
+                    "surface": "#0f131c",
+                    "primary-container": "#8083ff",
+                    "on-surface-variant": "#c7c4d7",
+                    "inverse-primary": "#494bd6",
+                    "error-container": "#93000a",
+                    "on-error": "#690005",
+                    "on-secondary": "#003824",
+                    "secondary-container": "#00a572",
+                    "surface-tint": "#c0c1ff",
+                    "on-tertiary-fixed-variant": "#5516be"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "margin-desktop": "64px",
+                    "base": "4px",
+                    "lg": "24px",
+                    "margin-mobile": "16px",
+                    "xs": "4px",
+                    "xl": "48px",
+                    "gutter": "20px",
+                    "md": "16px",
+                    "sm": "8px"
+            },
+            "fontFamily": {
+                    "headline-md": ["Geist"],
+                    "headline-lg-mobile": ["Geist"],
+                    "code-sm": ["Geist"],
+                    "body-sm": ["Geist"],
+                    "body-md": ["Geist"],
+                    "headline-lg": ["Geist"],
+                    "display-lg": ["Geist"],
+                    "body-lg": ["Geist"],
+                    "label-md": ["Geist"]
+            },
+            "fontSize": {
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "code-sm": ["13px", {"lineHeight": "18px", "fontWeight": "400"}],
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #090d16;
+            color: #dfe2ef;
+            font-family: 'Geist', sans-serif;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .matrix-card {
+            background-color: #1c1f29;
+            border: 1px solid #31353f;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .matrix-card:hover {
+            border-color: #494bd6;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #0a0e17;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #31353f;
+            border-radius: 10px;
+        }
+        @keyframes spin-slow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .loading-ring {
+            animation: spin-slow 2s linear infinite;
+        }
+        .gradient-border-left {
+            position: relative;
+        }
+        .gradient-border-left::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(to bottom, #8083ff, #4edea3);
+        }
+    </style>
+</head>
+<body class="flex overflow-hidden h-screen">
+<!-- Sidebar: SideNavBar Anchor -->
+<aside class="fixed left-0 top-0 h-full z-40 flex flex-col pt-24 pb-8 px-4 bg-surface-container-low border-r border-outline-variant w-64 md:flex hidden">
+<div class="mb-8 px-2">
+<h2 class="font-headline-md text-headline-md text-on-surface">RAG Reference</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Strategy Legend</p>
+</div>
+<nav class="flex-1 space-y-2">
+<div class="space-y-1">
+<p class="text-[10px] uppercase tracking-widest text-outline px-3 mb-2 font-bold">Chunking Strategy</p>
+<div class="flex items-center gap-3 px-3 py-2 bg-secondary-container text-on-secondary-container rounded-lg font-bold translate-x-1 transition-transform cursor-pointer">
+<span class="material-symbols-outlined text-[20px]" data-icon="segment">segment</span>
+<span class="font-label-md text-label-md">Recursive</span>
+</div>
+<div class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:text-on-surface hover:bg-surface-container-highest transition-all duration-200 rounded-lg cursor-pointer">
+<span class="material-symbols-outlined text-[20px]" data-icon="text_fields">text_fields</span>
+<span class="font-label-md text-label-md">Character</span>
+</div>
+<div class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:text-on-surface hover:bg-surface-container-highest transition-all duration-200 rounded-lg cursor-pointer">
+<span class="material-symbols-outlined text-[20px]" data-icon="toll">toll</span>
+<span class="font-label-md text-label-md">Token</span>
+</div>
+</div>
+<div class="pt-6 space-y-1">
+<p class="text-[10px] uppercase tracking-widest text-outline px-3 mb-2 font-bold">Retrieval Method</p>
+<div class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:text-on-surface hover:bg-surface-container-highest transition-all duration-200 rounded-lg cursor-pointer">
+<span class="material-symbols-outlined text-[20px]" data-icon="search">search</span>
+<span class="font-label-md text-label-md">Similarity</span>
+</div>
+<div class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:text-on-surface hover:bg-surface-container-highest transition-all duration-200 rounded-lg cursor-pointer">
+<span class="material-symbols-outlined text-[20px]" data-icon="filter_list">filter_list</span>
+<span class="font-label-md text-label-md">MMR</span>
+</div>
+</div>
+</nav>
+<div class="mt-auto space-y-4">
+<button class="w-full py-3 px-4 bg-secondary text-on-secondary-fixed font-bold rounded-xl flex items-center justify-center gap-2 hover:brightness-110 transition-all">
+<span class="material-symbols-outlined" data-icon="compare_arrows">compare_arrows</span>
+                Compare Strategies
+            </button>
+<div class="pt-4 border-t border-outline-variant space-y-1">
+<div class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:bg-surface-container-highest rounded-lg cursor-pointer">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+<span class="font-label-md text-label-md">Documentation</span>
+</div>
+<div class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:bg-surface-container-highest rounded-lg cursor-pointer">
+<span class="material-symbols-outlined" data-icon="contact_support">contact_support</span>
+<span class="font-label-md text-label-md">Support</span>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<div class="flex-1 flex flex-col md:ml-64 relative overflow-hidden h-full">
+<!-- Header: TopNavBar Anchor -->
+<header class="flex justify-between items-center w-full px-margin-desktop py-4 max-w-[1440px] mx-auto border-b border-outline-variant bg-surface-container z-50">
+<div class="flex items-center gap-4">
+<span class="font-headline-md text-headline-md font-bold text-primary">AI Season Knowledge Assistant</span>
+</div>
+<div class="flex-1 max-w-xl mx-8 relative">
+<div class="relative group">
+<input class="w-full bg-surface-dim border border-outline-variant rounded-full py-2.5 pl-12 pr-4 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all text-on-surface text-body-md" placeholder="Compare RAG outputs..." type="text"/>
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline" data-icon="search">search</span>
+</div>
+<div class="absolute top-full left-4 mt-2 flex gap-2 overflow-x-auto pb-2 no-scrollbar">
+<button class="whitespace-nowrap px-3 py-1 bg-surface-container-highest rounded-full text-label-md text-on-surface-variant hover:text-on-surface border border-outline-variant hover:border-outline transition-all">"When are office hours?"</button>
+<button class="whitespace-nowrap px-3 py-1 bg-surface-container-highest rounded-full text-label-md text-on-surface-variant hover:text-on-surface border border-outline-variant hover:border-outline transition-all">"How do refunds work?"</button>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 text-on-surface-variant hover:bg-surface-container-high rounded-full transition-colors">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:bg-surface-container-high rounded-full transition-colors relative">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full"></span>
+</button>
+<div class="w-8 h-8 rounded-full bg-primary-container flex items-center justify-center text-on-primary-container">
+<span class="material-symbols-outlined" data-icon="account_circle">account_circle</span>
+</div>
+</div>
+</header>
+<!-- Matrix Grid -->
+<main class="flex-1 overflow-y-auto custom-scrollbar p-lg bg-background">
+<div class="max-w-[1440px] mx-auto">
+<div class="mb-10 text-center">
+<h1 class="font-display-lg text-display-lg text-on-surface mb-2">RAG Strategy &amp; Retrieval Matrix</h1>
+<p class="text-on-surface-variant font-body-lg">Evaluating knowledge retrieval precision across different chunking and ranking algorithms.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-lg pb-12">
+<!-- Card 1: Recursive + Similarity -->
+<article class="matrix-card rounded-xl flex flex-col h-full gradient-border-left">
+<div class="p-md border-b border-outline-variant bg-surface-container-high/50 flex justify-between items-center">
+<div class="flex flex-wrap gap-2">
+<span class="px-2 py-0.5 rounded-full bg-primary-container/20 text-primary font-label-md text-[10px] border border-primary/30 uppercase tracking-wider">Recursive: Hierarchical Splits</span>
+<span class="px-2 py-0.5 rounded-full bg-secondary-container/20 text-secondary font-label-md text-[10px] border border-secondary/30 uppercase tracking-wider">Similarity Search</span>
+</div>
+<span class="material-symbols-outlined text-secondary loading-ring text-sm" data-icon="sync">sync</span>
+</div>
+<div class="p-lg flex-1">
+<h4 class="text-label-md text-outline uppercase mb-3 flex items-center gap-2">
+<span class="material-symbols-outlined text-xs" data-icon="auto_awesome">auto_awesome</span> AI Generated Answer
+                            </h4>
+<p class="text-body-md text-on-surface mb-6 leading-relaxed">
+                                Office hours are held every Tuesday and Thursday at 10:00 AM PST. You can access the meeting link via the student portal under the "Resources" tab.
+                            </p>
+<details class="group border border-outline-variant rounded-lg overflow-hidden transition-all bg-surface-container-low">
+<summary class="p-3 cursor-pointer list-none flex justify-between items-center hover:bg-surface-container-high transition-colors">
+<span class="font-label-md text-on-surface-variant flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]" data-icon="database">database</span> Retrieved Chunks
+                                    </span>
+<span class="material-symbols-outlined group-open:rotate-180 transition-transform" data-icon="expand_more">expand_more</span>
+</summary>
+<div class="p-3 text-body-sm text-on-surface-variant bg-surface-dim border-t border-outline-variant italic">
+                                    "...scheduling for Q4 office hours will remain at 10am PST... students should utilize the portal for direct access links..."
+                                </div>
+</details>
+</div>
+<div class="p-md bg-surface-container border-t border-outline-variant">
+<div class="flex items-start gap-2">
+<span class="material-symbols-outlined text-primary text-[18px]" data-icon="lightbulb">lightbulb</span>
+<p class="text-body-sm text-on-surface-variant">Simple similarity captured the direct time but missed the secondary venue details found in broader context.</p>
+</div>
+</div>
+</article>
+<!-- Card 2: Recursive + MMR -->
+<article class="matrix-card rounded-xl flex flex-col h-full gradient-border-left">
+<div class="p-md border-b border-outline-variant bg-surface-container-high/50 flex justify-between items-center">
+<div class="flex flex-wrap gap-2">
+<span class="px-2 py-0.5 rounded-full bg-primary-container/20 text-primary font-label-md text-[10px] border border-primary/30 uppercase tracking-wider">Recursive: Hierarchical Splits</span>
+<span class="px-2 py-0.5 rounded-full bg-secondary-container/20 text-secondary font-label-md text-[10px] border border-secondary/30 uppercase tracking-wider">MMR: Diversity-Optimized</span>
+</div>
+<span class="material-symbols-outlined text-secondary loading-ring text-sm" data-icon="sync">sync</span>
+</div>
+<div class="p-lg flex-1">
+<h4 class="text-label-md text-outline uppercase mb-3 flex items-center gap-2">
+<span class="material-symbols-outlined text-xs" data-icon="auto_awesome">auto_awesome</span> AI Generated Answer
+                            </h4>
+<p class="text-body-md text-on-surface mb-6 leading-relaxed">
+                                Office hours occur Tuesdays and Thursdays at 10 AM PST. Note that special holiday hours apply in December, which are posted on the community Discord.
+                            </p>
+<details class="group border border-outline-variant rounded-lg overflow-hidden bg-surface-container-low">
+<summary class="p-3 cursor-pointer list-none flex justify-between items-center hover:bg-surface-container-high transition-colors">
+<span class="font-label-md text-on-surface-variant flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]" data-icon="database">database</span> Retrieved Chunks
+                                    </span>
+<span class="material-symbols-outlined group-open:rotate-180 transition-transform" data-icon="expand_more">expand_more</span>
+</summary>
+<div class="p-3 text-body-sm text-on-surface-variant bg-surface-dim border-t border-outline-variant italic">
+                                    "...standard hours are Tue/Thu 10am..." 
+                                    <div class="mt-2 border-t border-outline-variant pt-2">"...holiday adjustments and alternate Discord links for emergency support..."</div>
+</div>
+</details>
+</div>
+<div class="p-md bg-surface-container border-t border-outline-variant">
+<div class="flex items-start gap-2">
+<span class="material-symbols-outlined text-primary text-[18px]" data-icon="lightbulb">lightbulb</span>
+<p class="text-body-sm text-on-surface-variant">MMR removed redundant schedule mentions to include the diverse "holiday hours" context from separate document sections.</p>
+</div>
+</div>
+</article>
+<!-- Card 3: Character + Similarity -->
+<article class="matrix-card rounded-xl flex flex-col h-full gradient-border-left">
+<div class="p-md border-b border-outline-variant bg-surface-container-high/50 flex justify-between items-center">
+<div class="flex flex-wrap gap-2">
+<span class="px-2 py-0.5 rounded-full bg-primary-container/20 text-primary font-label-md text-[10px] border border-primary/30 uppercase tracking-wider">Character: Fixed Window</span>
+<span class="px-2 py-0.5 rounded-full bg-secondary-container/20 text-secondary font-label-md text-[10px] border border-secondary/30 uppercase tracking-wider">Similarity Search</span>
+</div>
+<span class="material-symbols-outlined text-secondary loading-ring text-sm" data-icon="sync">sync</span>
+</div>
+<div class="p-lg flex-1">
+<h4 class="text-label-md text-outline uppercase mb-3 flex items-center gap-2">
+<span class="material-symbols-outlined text-xs" data-icon="auto_awesome">auto_awesome</span> AI Generated Answer
+                            </h4>
+<p class="text-body-md text-on-surface mb-6 leading-relaxed">
+                                Office hours are 10:00 AM PST. Please consult your local administrator for login credentials and specific room assignments.
+                            </p>
+<details class="group border border-outline-variant rounded-lg overflow-hidden bg-surface-container-low">
+<summary class="p-3 cursor-pointer list-none flex justify-between items-center hover:bg-surface-container-high transition-colors">
+<span class="font-label-md text-on-surface-variant flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]" data-icon="database">database</span> Retrieved Chunks
+                                    </span>
+<span class="material-symbols-outlined group-open:rotate-180 transition-transform" data-icon="expand_more">expand_more</span>
+</summary>
+<div class="p-3 text-body-sm text-on-surface-variant bg-surface-dim border-t border-outline-variant italic">
+                                    "...fice hours 10:00 AM PST... [CHUNK CUT] ...admin for login cred..."
+                                </div>
+</details>
+</div>
+<div class="p-md bg-surface-container border-t border-outline-variant">
+<div class="flex items-start gap-2">
+<span class="material-symbols-outlined text-primary text-[18px]" data-icon="lightbulb">lightbulb</span>
+<p class="text-body-sm text-on-surface-variant">Character split cut off the days (Tue/Thu), resulting in a partially complete schedule answer.</p>
+</div>
+</div>
+</article>
+<!-- Card 4: Character + MMR -->
+<article class="matrix-card rounded-xl flex flex-col h-full gradient-border-left">
+<div class="p-md border-b border-outline-variant bg-surface-container-high/50 flex justify-between items-center">
+<div class="flex flex-wrap gap-2">
+<span class="px-2 py-0.5 rounded-full bg-primary-container/20 text-primary font-label-md text-[10px] border border-primary/30 uppercase tracking-wider">Character: Fixed Window</span>
+<span class="px-2 py-0.5 rounded-full bg-secondary-container/20 text-secondary font-label-md text-[10px] border border-secondary/30 uppercase tracking-wider">MMR: Diversity-Optimized</span>
+</div>
+<span class="material-symbols-outlined text-secondary loading-ring text-sm" data-icon="sync">sync</span>
+</div>
+<div class="p-lg flex-1">
+<h4 class="text-label-md text-outline uppercase mb-3 flex items-center gap-2">
+<span class="material-symbols-outlined text-xs" data-icon="auto_awesome">auto_awesome</span> AI Generated Answer
+                            </h4>
+<p class="text-body-md text-on-surface mb-6 leading-relaxed">
+                                Office hours are scheduled for 10 AM PST. The refund policy allows for full credit if requested within 14 days of purchase via the dashboard.
+                            </p>
+<details class="group border border-outline-variant rounded-lg overflow-hidden bg-surface-container-low">
+<summary class="p-3 cursor-pointer list-none flex justify-between items-center hover:bg-surface-container-high transition-colors">
+<span class="font-label-md text-on-surface-variant flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]" data-icon="database">database</span> Retrieved Chunks
+                                    </span>
+<span class="material-symbols-outlined group-open:rotate-180 transition-transform" data-icon="expand_more">expand_more</span>
+</summary>
+<div class="p-3 text-body-sm text-on-surface-variant bg-surface-dim border-t border-outline-variant italic">
+                                    "...session at 10 AM PST..." 
+                                    <div class="mt-2 border-t border-outline-variant pt-2">"...policy: 14-day full refund window..."</div>
+</div>
+</details>
+</div>
+<div class="p-md bg-surface-container border-t border-outline-variant">
+<div class="flex items-start gap-2">
+<span class="material-symbols-outlined text-primary text-[18px]" data-icon="lightbulb">lightbulb</span>
+<p class="text-body-sm text-on-surface-variant">High diversity in MMR accidentally pulled refund info because it was semanticly distinct from the schedule topic.</p>
+</div>
+</div>
+</article>
+<!-- Card 5: Token + Similarity -->
+<article class="matrix-card rounded-xl flex flex-col h-full gradient-border-left">
+<div class="p-md border-b border-outline-variant bg-surface-container-high/50 flex justify-between items-center">
+<div class="flex flex-wrap gap-2">
+<span class="px-2 py-0.5 rounded-full bg-primary-container/20 text-primary font-label-md text-[10px] border border-primary/30 uppercase tracking-wider">Token: Semantic Units</span>
+<span class="px-2 py-0.5 rounded-full bg-secondary-container/20 text-secondary font-label-md text-[10px] border border-secondary/30 uppercase tracking-wider">Similarity Search</span>
+</div>
+<span class="material-symbols-outlined text-secondary loading-ring text-sm" data-icon="sync">sync</span>
+</div>
+<div class="p-lg flex-1">
+<h4 class="text-label-md text-outline uppercase mb-3 flex items-center gap-2">
+<span class="material-symbols-outlined text-xs" data-icon="auto_awesome">auto_awesome</span> AI Generated Answer
+                            </h4>
+<p class="text-body-md text-on-surface mb-6 leading-relaxed">
+                                Office hours are Tuesday and Thursday from 10:00 to 11:30 AM PST. These are open-format Q&amp;A sessions designed for technical troubleshooting.
+                            </p>
+<details class="group border border-outline-variant rounded-lg overflow-hidden bg-surface-container-low">
+<summary class="p-3 cursor-pointer list-none flex justify-between items-center hover:bg-surface-container-high transition-colors">
+<span class="font-label-md text-on-surface-variant flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]" data-icon="database">database</span> Retrieved Chunks
+                                    </span>
+<span class="material-symbols-outlined group-open:rotate-180 transition-transform" data-icon="expand_more">expand_more</span>
+</summary>
+<div class="p-3 text-body-sm text-on-surface-variant bg-surface-dim border-t border-outline-variant italic">
+                                    "Schedule: Tuesday &amp; Thursday, 10:00 AM - 11:30 AM PST. Format: Q&amp;A technical support."
+                                </div>
+</details>
+</div>
+<div class="p-md bg-surface-container border-t border-outline-variant">
+<div class="flex items-start gap-2">
+<span class="material-symbols-outlined text-primary text-[18px]" data-icon="lightbulb">lightbulb</span>
+<p class="text-body-sm text-on-surface-variant">Token chunking captured precise factual span without breaking semantic coherence at arbitrary points.</p>
+</div>
+</div>
+</article>
+<!-- Card 6: Token + MMR -->
+<article class="matrix-card rounded-xl flex flex-col h-full gradient-border-left">
+<div class="p-md border-b border-outline-variant bg-surface-container-high/50 flex justify-between items-center">
+<div class="flex flex-wrap gap-2">
+<span class="px-2 py-0.5 rounded-full bg-primary-container/20 text-primary font-label-md text-[10px] border border-primary/30 uppercase tracking-wider">Token: Semantic Units</span>
+<span class="px-2 py-0.5 rounded-full bg-secondary-container/20 text-secondary font-label-md text-[10px] border border-secondary/30 uppercase tracking-wider">MMR: Diversity-Optimized</span>
+</div>
+<span class="material-symbols-outlined text-secondary loading-ring text-sm" data-icon="sync">sync</span>
+</div>
+<div class="p-lg flex-1">
+<h4 class="text-label-md text-outline uppercase mb-3 flex items-center gap-2">
+<span class="material-symbols-outlined text-xs" data-icon="auto_awesome">auto_awesome</span> AI Generated Answer
+                            </h4>
+<p class="text-body-md text-on-surface mb-6 leading-relaxed">
+                                Regular office hours are Tue/Thu at 10 AM PST. Advanced mentorship tracks have separate sessions on Fridays at 2 PM PST via Zoom.
+                            </p>
+<details class="group border border-outline-variant rounded-lg overflow-hidden bg-surface-container-low">
+<summary class="p-3 cursor-pointer list-none flex justify-between items-center hover:bg-surface-container-high transition-colors">
+<span class="font-label-md text-on-surface-variant flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]" data-icon="database">database</span> Retrieved Chunks
+                                    </span>
+<span class="material-symbols-outlined group-open:rotate-180 transition-transform" data-icon="expand_more">expand_more</span>
+</summary>
+<div class="p-3 text-body-sm text-on-surface-variant bg-surface-dim border-t border-outline-variant italic">
+                                    "Tue/Thu 10 AM schedule..." 
+                                    <div class="mt-2 border-t border-outline-variant pt-2">"Mentorship Track: Friday 2 PM via Zoom."</div>
+</div>
+</details>
+</div>
+<div class="p-md bg-surface-container border-t border-outline-variant">
+<div class="flex items-start gap-2">
+<span class="material-symbols-outlined text-primary text-[18px]" data-icon="lightbulb">lightbulb</span>
+<p class="text-body-sm text-on-surface-variant">Best overall performance. Captured both standard and specialized track schedules by balancing precision and diversity.</p>
+</div>
+</div>
+</article>
+</div>
+</div>
+</main>
+<!-- Subtle Visual Flourish -->
+<div class="absolute bottom-4 right-4 pointer-events-none opacity-20">
+
+</div>
+</div>
+<!-- Mobile Navigation Suppressed as per Task Intent (Transactional/Focused Tool) -->
+<script>
+        // Micro-interaction for cards
+        document.querySelectorAll('.matrix-card').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.querySelector('.loading-ring').style.animationDuration = '1s';
+            });
+            card.addEventListener('mouseleave', () => {
+                card.querySelector('.loading-ring').style.animationDuration = '2s';
+            });
+        });
+
+        // Search Bar Placeholder Toggle
+        const searchInput = document.querySelector('input[type="text"]');
+        const suggestions = document.querySelectorAll('.whitespace-nowrap');
+        suggestions.forEach(btn => {
+            btn.addEventListener('click', () => {
+                searchInput.value = btn.innerText.replace(/"/g, '');
+                searchInput.focus();
+            });
+        });
+    </script>
+</body></html>
