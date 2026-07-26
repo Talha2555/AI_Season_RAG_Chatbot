@@ -74,14 +74,14 @@ export default function App() {
       
       {/* Sticky Top Navigation Bar with Systemic Accent Branding */}
       <header className="sticky top-0 z-50 bg-white/70 backdrop-blur-md border-b border-white/80 h-16 px-5 md:px-8 w-full flex items-center justify-between shrink-0 shadow-lg shadow-slate-200/50 select-none">
-        <div className="flex items-center gap-3 md:gap-4">
+        <div className="flex items-center gap-2">
           <button
             onClick={() => setIsSidebarOpen(!isSidebarOpen)}
-            className="p-2 rounded-lg hover:bg-slate-200/50 transition-colors text-slate-600 flex items-center justify-center focus:outline-none shrink-0 cursor-pointer"
+            className="border-none bg-transparent shadow-none outline-none appearance-none focus:ring-0 text-slate-700 hover:bg-slate-200/50 rounded-lg p-2 transition-colors cursor-pointer flex items-center justify-center shrink-0"
             title="Toggle Sidebar Panel"
             aria-label="Toggle sidebar"
           >
-            <PanelLeft className="w-5 h-5" />
+            <PanelLeft className="w-5 h-5 text-slate-700" />
           </button>
           <div className="flex items-center gap-2.5 sm:gap-3 shrink-0">
             <div className="w-10 h-10 rounded-xl accent-gradient-bg flex items-center justify-center text-white font-black accent-glow-ring shrink-0">
