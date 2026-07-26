@@ -5,6 +5,7 @@ for seamless deployment across Render and Vercel with strict 512MB RAM optimizat
 """
 
 import os
+# Restrict background worker threads to stay under Render's 512MB RAM limit
 os.environ["OMP_NUM_THREADS"] = "1"
 os.environ["MKL_NUM_THREADS"] = "1"
 os.environ["OPENBLAS_NUM_THREADS"] = "1"
@@ -72,10 +73,9 @@ async def startup_bootstrap_check():
     """
     Automatic Bootstrapping Trigger:
     On server launch, inspects if chroma_recursive, chroma_character, and chroma_token exist.
-    If missing or empty, executes the multi-chunking ingestion pipeline on the fly!
     """
     print("=" * 70)
-    print("AI Season RAG Backend Server Startup — Auto-Bootstrap Check")
+    print("AI Season RAG Backend Server Startup — Status Check")
     print(f"PyTorch Thread Limit Constrained to: {torch.get_num_threads()} Thread(s)")
     print("=" * 70)
     try:
@@ -84,7 +84,8 @@ async def startup_bootstrap_check():
     except Exception as e:
         print(f"[Startup Warning] Auto-bootstrap check encountered an issue: {str(e)}")
 
-@app.get("/", summary="Root API Information", tags=["System"])
+# Single, Clean Root Health Endpoint
+@app.get("/", summary="Root Health Check", tags=["System"])
 async def root():
     return {
         "name": "AI Season Knowledge Assistant API",
@@ -108,16 +109,6 @@ async def health_check():
 
 @app.post("/api/chat", summary="Execute 6-Way RAG Comparison", tags=["Inference"])
 async def handle_chat_matrix(request: QueryRequest):
-    """
-    Accepts JSON payload {"question": "..."} and concurrently runs it across:
-    1. Recursive + Similarity
-    2. Recursive + MMR
-    3. Character + Similarity
-    4. Character + MMR
-    5. Token + Similarity
-    6. Token + MMR
-    Returns fully formatted evaluation matrix cards with citations and architectural critiques.
-    """
     clean_question = request.question.strip()
     if not clean_question:
         raise HTTPException(
@@ -139,4 +130,5 @@ async def handle_chat_matrix(request: QueryRequest):
 if __name__ == "__main__":
     port = int(os.getenv("PORT", 8000))
     print(f"Starting AI Season RAG Backend Server on port {port}...")
-    uvicorn.run("app:app", host="0.0.0.0", port=port, reload=True)
+    # Disabled reload=True to conserve RAM in cloud environment
+    uvicorn.run("app:app", host="0.0.0.0", port=port, reload=False)
