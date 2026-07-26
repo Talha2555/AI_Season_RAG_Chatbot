@@ -28,7 +28,7 @@ export default function App() {
       const response = await axios.post(API_URL, {
         question: question.trim()
       }, {
-        timeout: 25000,
+        timeout: 60000,
         headers: { "Content-Type": "application/json" }
       });
 
