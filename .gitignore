@@ -13,18 +13,18 @@ venv/
 env/
 __pycache__/
 *.py[cod]
-*$py.class
+*$py.classd
 *.so
 .pytest_cache/
 
-# Local Vector Database Storage (ChromaDB Indexes)
+# Local Vector Database Storage (ChromaDB Indexes - Tracked for Cloud Deployment)
 # backend/chroma_recursive/
 # backend/chroma_character/
 # backend/chroma_token/
 # chroma_recursive/
 # chroma_character/
 # chroma_token/
-chroma_*/
+# chroma_*/
 
 # Node Dependencies & Frontend Build Outputs
 frontend/node_modules/
