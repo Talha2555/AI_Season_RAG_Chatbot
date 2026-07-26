@@ -73,23 +73,25 @@ export default function App() {
     <div className="flex flex-col min-h-screen h-screen w-full bg-gradient-to-br from-slate-100 via-purple-50 to-blue-50 text-slate-800 overflow-hidden">
       
       {/* Sticky Top Navigation Bar with Systemic Accent Branding */}
-      <header className="sticky top-0 z-50 bg-white/70 backdrop-blur-md border-b border-white/80 h-16 px-4 md:px-8 w-full flex items-center justify-between shrink-0 shadow-lg shadow-slate-200/50 select-none">
-        <div className="flex items-center gap-2.5 sm:gap-3">
+      <header className="sticky top-0 z-50 bg-white/70 backdrop-blur-md border-b border-white/80 h-16 px-5 md:px-8 w-full flex items-center justify-between shrink-0 shadow-lg shadow-slate-200/50 select-none">
+        <div className="flex items-center gap-3 md:gap-4">
           <button
             onClick={() => setIsSidebarOpen(!isSidebarOpen)}
-            className="p-2 text-slate-700 hover:text-violet-600 hover:bg-violet-50/80 rounded-xl border border-slate-200/60 shadow-xs transition-all cursor-pointer flex items-center justify-center focus:outline-none shrink-0"
+            className="p-2 rounded-lg hover:bg-slate-200/50 transition-colors text-slate-600 flex items-center justify-center focus:outline-none shrink-0 cursor-pointer"
             title="Toggle Sidebar Panel"
             aria-label="Toggle sidebar"
           >
-            <PanelLeft className="w-5 h-5 text-slate-700" />
+            <PanelLeft className="w-5 h-5" />
           </button>
-          <div className="w-10 h-10 rounded-xl accent-gradient-bg flex items-center justify-center text-white font-black accent-glow-ring shrink-0">
-            <span className="material-symbols-outlined text-[24px]" data-icon="hub">hub</span>
-          </div>
-          <div>
-            <span className="font-extrabold text-base sm:text-lg tracking-tight text-slate-900 block leading-none">
-              AI Season <span className="accent-text-gradient font-black">Knowledge Assistant</span>
-            </span>
+          <div className="flex items-center gap-2.5 sm:gap-3 shrink-0">
+            <div className="w-10 h-10 rounded-xl accent-gradient-bg flex items-center justify-center text-white font-black accent-glow-ring shrink-0">
+              <span className="material-symbols-outlined text-[24px]" data-icon="hub">hub</span>
+            </div>
+            <div>
+              <span className="font-extrabold text-base sm:text-lg tracking-tight text-slate-900 block leading-none">
+                AI Season <span className="accent-text-gradient font-black">Knowledge Assistant</span>
+              </span>
+            </div>
           </div>
         </div>
 
