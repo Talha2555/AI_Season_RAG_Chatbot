@@ -4,9 +4,9 @@ import StrategyLegend from './components/StrategyLegend';
 import MatrixGrid from './components/MatrixGrid';
 
 // Define target API URL (supports Vite dev server proxy or Vercel environment mapping)
-const API_URL = import.meta.env.VITE_API_BASE_URL 
-  ? `${import.meta.env.VITE_API_BASE_URL}/api/chat` 
-  : "/api/chat";
+const rawBaseUrl = import.meta.env.VITE_API_BASE_URL || "https://ai-season-rag-backend.onrender.com";
+const cleanBaseUrl = rawBaseUrl.replace(/[\[\]]/g, "").trim().replace(/\/+$/, "");
+const API_URL = `${cleanBaseUrl}/api/chat`;
 
 export default function App() {
   const [activeQuery, setActiveQuery] = useState("When are office hours?");
