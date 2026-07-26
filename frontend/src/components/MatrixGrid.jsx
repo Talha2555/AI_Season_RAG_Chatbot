@@ -73,7 +73,7 @@ export default function MatrixGrid({ matrixResults, isLoading, activeQuery, onSe
         )}
 
         {/* 3x2 Responsive Chat Matrix Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5 pb-16 flex-1 items-stretch">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 pb-16 flex-1 items-stretch">
           {displayList.map((item, index) => {
             const isFastest = !isCardLoading && typeof item.latency_ms === 'number' && item.latency_ms === minLatency && item.latency_ms > 0;
             return (

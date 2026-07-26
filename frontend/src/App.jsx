@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import axios from 'axios';
+import { PanelLeft } from 'lucide-react';
 import StrategyLegend from './components/StrategyLegend';
 import MatrixGrid from './components/MatrixGrid';
 
@@ -9,6 +10,7 @@ const cleanBaseUrl = rawBaseUrl.replace(/[\[\]]/g, "").trim().replace(/\/+$/, ""
 const API_URL = `${cleanBaseUrl}/api/chat`;
 
 export default function App() {
+  const [isSidebarOpen, setIsSidebarOpen] = useState(() => typeof window !== 'undefined' ? window.innerWidth >= 1024 : true);
   const [activeQuery, setActiveQuery] = useState("When are office hours?");
   const [matrixResults, setMatrixResults] = useState(null);
   const [executionMode, setExecutionMode] = useState("");
@@ -68,22 +70,30 @@ export default function App() {
   }, []);
 
   return (
-    <div className="flex flex-col h-screen w-full bg-gradient-to-br from-slate-100 via-purple-50 to-blue-50 overflow-hidden">
+    <div className="flex flex-col min-h-screen h-screen w-full bg-gradient-to-br from-slate-100 via-purple-50 to-blue-50 text-slate-800 overflow-hidden">
       
       {/* Sticky Top Navigation Bar with Systemic Accent Branding */}
-      <header className="sticky top-0 z-50 bg-white/70 backdrop-blur-md border-b border-white/80 h-16 px-5 md:px-8 w-full flex items-center justify-between shrink-0 shadow-lg shadow-slate-200/50 select-none">
-        <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl accent-gradient-bg flex items-center justify-center text-white font-black accent-glow-ring">
+      <header className="sticky top-0 z-50 bg-white/70 backdrop-blur-md border-b border-white/80 h-16 px-4 md:px-8 w-full flex items-center justify-between shrink-0 shadow-lg shadow-slate-200/50 select-none">
+        <div className="flex items-center gap-2.5 sm:gap-3">
+          <button
+            onClick={() => setIsSidebarOpen(!isSidebarOpen)}
+            className="p-2 text-slate-700 hover:text-violet-600 hover:bg-violet-50/80 rounded-xl border border-slate-200/60 shadow-xs transition-all cursor-pointer flex items-center justify-center focus:outline-none shrink-0"
+            title="Toggle Sidebar Panel"
+            aria-label="Toggle sidebar"
+          >
+            <PanelLeft className="w-5 h-5 text-slate-700" />
+          </button>
+          <div className="w-10 h-10 rounded-xl accent-gradient-bg flex items-center justify-center text-white font-black accent-glow-ring shrink-0">
             <span className="material-symbols-outlined text-[24px]" data-icon="hub">hub</span>
           </div>
           <div>
-            <span className="font-extrabold text-lg tracking-tight text-slate-900 block leading-none">
+            <span className="font-extrabold text-base sm:text-lg tracking-tight text-slate-900 block leading-none">
               AI Season <span className="accent-text-gradient font-black">Knowledge Assistant</span>
             </span>
           </div>
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2 sm:gap-3 shrink-0">
           <div className="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/80 border border-slate-200 text-xs text-slate-700 shadow-sm shadow-slate-200/50">
             <span className="w-2 h-2 rounded-full bg-indigo-500 animate-pulse"></span>
             <span className="font-mono text-[11px] font-bold tracking-tight text-slate-800">Llama-3.1-8B-Instant</span>
@@ -92,7 +102,7 @@ export default function App() {
             <span className="material-symbols-outlined text-[22px]" data-icon="notifications">notifications</span>
             <span className="absolute top-2 right-2 w-2 h-2 bg-purple-500 rounded-full"></span>
           </button>
-          <div className="w-9 h-9 rounded-xl bg-violet-500/10 border border-violet-200 flex items-center justify-center text-violet-600 shadow-sm cursor-pointer hover:bg-violet-500/20 transition-all">
+          <div className="w-9 h-9 rounded-xl bg-violet-500/10 border border-violet-200 flex items-center justify-center text-violet-600 shadow-sm cursor-pointer hover:bg-violet-500/20 transition-all shrink-0">
             <span className="material-symbols-outlined text-[20px]" data-icon="account_circle">account_circle</span>
           </div>
         </div>
@@ -100,7 +110,7 @@ export default function App() {
 
       {/* Main Content Layout with Left Reference Sidebar */}
       <div className="flex-1 flex overflow-hidden w-full relative">
-        <StrategyLegend />
+        <StrategyLegend isOpen={isSidebarOpen} onClose={() => setIsSidebarOpen(false)} />
         
         <MatrixGrid 
           matrixResults={matrixResults}

@@ -41,7 +41,7 @@ export default function MatrixCard({ item, isLoading, isFastest }) {
   // Format clean combined badge (e.g. 'Recursive + Similarity') with standardized single-line formatting without hard breaks
   const rawStrategy = strategy ? strategy.charAt(0).toUpperCase() + strategy.slice(1) : (label_strategy || 'Strategy');
   const rawMethod = method ? method.charAt(0).toUpperCase() + method.slice(1) : (label_method || 'Retrieval');
-  const badgeText = `${rawStrategy} + ${rawMethod}`.replace(/[\r\n]+/g, " ").replace(/\s+/g, " ").trim();
+  const badgeText = `${rawStrategy} + ${rawMethod}`.replace(/[\r\n\u2028\u2029]+/g, " ").replace(/\s+/g, " ").trim();
   const hitsCount = chunk_count || (retrieved_chunks && retrieved_chunks.length) || 0;
 
   return (
@@ -50,15 +50,18 @@ export default function MatrixCard({ item, isLoading, isFastest }) {
     }`}>
       
       {/* Top Header Bar with Glowing Fastest Route Badge */}
-      <header className="px-4 py-2.5 bg-white/60 border-b border-slate-200/80 flex items-center justify-between gap-x-2 text-xs select-none">
-        <div className="flex items-center gap-2 max-w-[55%] sm:max-w-[60%]">
+      <header className="px-4 py-2.5 bg-white/60 border-b border-slate-200/80 flex items-center justify-between gap-x-3 text-xs select-none">
+        <div className="flex items-center gap-2 max-w-[50%] sm:max-w-[60%] min-w-0 whitespace-nowrap overflow-hidden text-ellipsis text-left">
           <span className="w-2 h-2 rounded-full bg-violet-500 shrink-0"></span>
-          <span className="font-bold tracking-tight text-slate-800 text-[12px] bg-purple-50 px-2.5 py-0.5 rounded-full border border-purple-200 shadow-2xs inline-flex items-center whitespace-normal break-words leading-tight max-w-full">
+          <span 
+            className="font-bold tracking-tight text-slate-800 text-[12px] bg-purple-50 px-2.5 py-0.5 rounded-full border border-purple-200 shadow-2xs whitespace-nowrap overflow-hidden text-ellipsis inline-block max-w-full text-left min-w-0" 
+            title={badgeText}
+          >
             {badgeText}
           </span>
         </div>
 
-        <div className="flex items-center gap-1.5 shrink-0">
+        <div className="flex items-center gap-1.5 shrink-0" style={{ flexShrink: 0 }}>
           {isFastest && (
             <span 
               className="px-2 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-amber-100 text-amber-800 border border-amber-300 shadow-sm shadow-amber-500/10 flex items-center gap-1 animate-pulse select-none shrink-0"

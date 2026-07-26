@@ -17,13 +17,23 @@
   box-sizing: border-box;
 }
 
-body {
-  background-color: #F4F6FB;
-  color: #0F172A;
+:root, html, body, #root {
+  background: #F4F6FB !important;
+  background-color: #F4F6FB !important;
+  color: #1e293b !important;
   font-family: var(--font-geist);
   margin: 0;
   padding: 0;
-  overflow: hidden;
+  color-scheme: light !important;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root, html, body, #root {
+    background: #F4F6FB !important;
+    background-color: #F4F6FB !important;
+    color: #1e293b !important;
+    color-scheme: light !important;
+  }
 }
 
 .material-symbols-outlined {
