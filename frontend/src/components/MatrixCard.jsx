@@ -38,8 +38,10 @@ export default function MatrixCard({ item, isLoading, isFastest }) {
   // 3. MAIN RENDER
   const { label_strategy, label_method, strategy, method, insight, retrieved_chunks, latency_ms, chunk_count } = item;
   
-  // Format clean combined badge (e.g. 'Recursive + Similarity')
-  const badgeText = `${strategy ? strategy.charAt(0).toUpperCase() + strategy.slice(1) : (label_strategy || 'Strategy')} + ${method ? method.charAt(0).toUpperCase() + method.slice(1) : (label_method || 'Retrieval')}`;
+  // Format clean combined badge (e.g. 'Recursive + Similarity') with standardized single-line formatting without hard breaks
+  const rawStrategy = strategy ? strategy.charAt(0).toUpperCase() + strategy.slice(1) : (label_strategy || 'Strategy');
+  const rawMethod = method ? method.charAt(0).toUpperCase() + method.slice(1) : (label_method || 'Retrieval');
+  const badgeText = `${rawStrategy} + ${rawMethod}`.replace(/[\r\n]+/g, " ").replace(/\s+/g, " ").trim();
   const hitsCount = chunk_count || (retrieved_chunks && retrieved_chunks.length) || 0;
 
   return (
@@ -48,25 +50,25 @@ export default function MatrixCard({ item, isLoading, isFastest }) {
     }`}>
       
       {/* Top Header Bar with Glowing Fastest Route Badge */}
-      <header className="px-4 py-2.5 bg-white/60 border-b border-slate-200/80 flex justify-between items-center gap-2 text-xs select-none">
-        <div className="flex items-center gap-2">
-          <span className="w-2 h-2 rounded-full bg-violet-500"></span>
-          <span className="font-bold tracking-tight text-slate-800 text-[12px] bg-purple-50 px-2.5 py-0.5 rounded-full border border-purple-200 shadow-2xs">
+      <header className="px-4 py-2.5 bg-white/60 border-b border-slate-200/80 flex items-center justify-between gap-x-2 text-xs select-none">
+        <div className="flex items-center gap-2 max-w-[55%] sm:max-w-[60%]">
+          <span className="w-2 h-2 rounded-full bg-violet-500 shrink-0"></span>
+          <span className="font-bold tracking-tight text-slate-800 text-[12px] bg-purple-50 px-2.5 py-0.5 rounded-full border border-purple-200 shadow-2xs inline-flex items-center whitespace-normal break-words leading-tight max-w-full">
             {badgeText}
           </span>
         </div>
 
-        <div className="flex items-center gap-1.5">
+        <div className="flex items-center gap-1.5 shrink-0">
           {isFastest && (
             <span 
-              className="px-2 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-amber-100 text-amber-800 border border-amber-300 shadow-sm shadow-amber-500/10 flex items-center gap-1 animate-pulse select-none"
+              className="px-2 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-amber-100 text-amber-800 border border-amber-300 shadow-sm shadow-amber-500/10 flex items-center gap-1 animate-pulse select-none shrink-0"
               title="Lowest execution latency across all 6 comparison pipelines"
             >
               <span className="text-[12px] leading-none">⚡</span> Fastest
             </span>
           )}
           
-          <div className="flex items-center gap-0.5 font-mono text-[11px] text-slate-500 bg-slate-100 px-2 py-0.5 rounded-md border border-slate-200">
+          <div className="flex items-center gap-0.5 font-mono text-[11px] text-slate-500 bg-slate-100 px-2 py-0.5 rounded-md border border-slate-200 shrink-0" style={{ flexShrink: 0 }}>
             <span className="text-emerald-700 font-semibold">{latency_ms}ms</span>
             <span className="material-symbols-outlined text-[14px] text-slate-500 ml-0.5" data-icon="bolt">bolt</span>
           </div>
