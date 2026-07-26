@@ -68,12 +68,10 @@ app.add_middleware(
 class QueryRequest(BaseModel):
     question: str = Field(..., example="When are office hours?", description="The natural language query to evaluate across all 6 RAG pipelines.")
 
+import gc
+
 @app.on_event("startup")
 async def startup_bootstrap_check():
-    """
-    Automatic Bootstrapping Trigger:
-    On server launch, inspects if chroma_recursive, chroma_character, and chroma_token exist.
-    """
     print("=" * 70)
     print("AI Season RAG Backend Server Startup — Status Check")
     print(f"PyTorch Thread Limit Constrained to: {torch.get_num_threads()} Thread(s)")
@@ -83,6 +81,11 @@ async def startup_bootstrap_check():
         print("[Startup Validated] All vector index directories ready for inference!")
     except Exception as e:
         print(f"[Startup Warning] Auto-bootstrap check encountered an issue: {str(e)}")
+    finally:
+        # Force immediate RAM cleanup after startup checks finish
+        gc.collect()
+        if torch.cuda.is_available():
+            torch.cuda.empty_cache()
 
 # Single, Clean Root Health Endpoint
 @app.get("/", summary="Root Health Check", tags=["System"])

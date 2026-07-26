@@ -6,6 +6,7 @@ using Python asyncio to provide real-time side-by-side performance evaluation.
 
 import time
 import asyncio
+import gc
 from typing import List, Dict, Any
 
 import importlib
@@ -87,19 +88,33 @@ async def evaluate_pipeline_async(query: str, config: Dict[str, str]) -> Dict[st
 
 async def query_matrix(query: str) -> Dict[str, Any]:
     """
-    Master entrypoint: Executes all 6 pipelines simultaneously via asyncio.gather().
+    Master entrypoint: Executes all 6 pipelines via controlled asyncio batching.
     Returns comprehensive evaluation results ready for frontend JSON rendering.
     """
     start_time = time.time()
     
-    # Create concurrent evaluation tasks
-    tasks = [evaluate_pipeline_async(query, cfg) for cfg in MATRIX_CONFIGURATIONS]
-    matrix_results = await asyncio.gather(*tasks)
+    # 1. Pre-initialize singletons sequentially to avoid concurrent thread race conditions
+    try:
+        _mod_ret.get_shared_embeddings()
+        for strat in ("recursive", "character", "token"):
+            _mod_ret.get_vector_store(strat)
+    except Exception as e:
+        print(f"[Singleton Warmup Warning] {e}")
+    
+    # 2. Execute vector searches across the 3 chunking strategies in controlled batches
+    # (2 cells per strategy at a time) to prevent RAM spikes under 512MB limit
+    batch_size = 2
+    matrix_results = []
+    for i in range(0, len(MATRIX_CONFIGURATIONS), batch_size):
+        batch = MATRIX_CONFIGURATIONS[i:i + batch_size]
+        tasks = [evaluate_pipeline_async(query, cfg) for cfg in batch]
+        batch_results = await asyncio.gather(*tasks)
+        matrix_results.extend(batch_results)
     
     total_elapsed_ms = round((time.time() - start_time) * 1000, 2)
     mock_mode = is_mock_mode_active()
     
-    return {
+    response = {
         "status": "success",
         "query": query,
         "execution_mode": "mock_inference" if mock_mode else "groq_llama_3.1_8b_instant",
@@ -107,6 +122,11 @@ async def query_matrix(query: str) -> Dict[str, Any]:
         "timestamp_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         "matrix": list(matrix_results)
     }
+    
+    # 3. Explicitly invoke garbage collector after building response dictionary
+    gc.collect()
+    
+    return response
 
 if __name__ == "__main__":
     import sys
