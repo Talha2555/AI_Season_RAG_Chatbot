@@ -18,12 +18,12 @@ __pycache__/
 .pytest_cache/
 
 # Local Vector Database Storage (ChromaDB Indexes)
-backend/chroma_recursive/
-backend/chroma_character/
-backend/chroma_token/
-chroma_recursive/
-chroma_character/
-chroma_token/
+# backend/chroma_recursive/
+# backend/chroma_character/
+# backend/chroma_token/
+# chroma_recursive/
+# chroma_character/
+# chroma_token/
 chroma_*/
 
 # Node Dependencies & Frontend Build Outputs

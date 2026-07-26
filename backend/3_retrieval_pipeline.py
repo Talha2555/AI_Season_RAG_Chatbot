@@ -2,10 +2,11 @@
 Stage 3: Dual-Retrieval Engine
 Provides a unified search interface capable of interrogating any of the 3 persisted vector databases
 using either Cosine Similarity Search or Maximal Marginal Relevance (MMR) ranking.
-Includes query-aware separation for refunds, currency, schedules, and general topics.
+Features strict memory lazy-loading via @functools.lru_cache to prevent 512MB RAM OOM crashes.
 """
 
 import os
+import functools
 from pathlib import Path
 from typing import List, Dict, Any
 
@@ -18,51 +19,49 @@ load_dotenv()
 BASE_DIR = Path(__file__).resolve().parent
 EMBEDDING_MODEL_NAME = os.getenv("EMBEDDING_MODEL", "sentence-transformers/all-MiniLM-L6-v2")
 
-_VECTOR_STORE_CACHE = {}
-_EMBEDDING_MODEL_INSTANCE = None
-
+@functools.lru_cache(maxsize=1)
 def get_shared_embeddings():
-    global _EMBEDDING_MODEL_INSTANCE
-    if _EMBEDDING_MODEL_INSTANCE is None:
+    """Lazy-load and cache HuggingFace embeddings inside an LRU cached helper function."""
+    try:
+        return HuggingFaceEmbeddings(model_name=EMBEDDING_MODEL_NAME)
+    except Exception as e:
+        print(f"[Embedding Load Error] Failed to initialize embeddings: {e}")
+        return None
+
+@functools.lru_cache(maxsize=3)
+def _get_cached_chroma_connection(strategy: str):
+    """Internal helper to lazy-load and cache ChromaDB collection connections on demand."""
+    db_path = BASE_DIR / f"chroma_{strategy}"
+    if not db_path.exists() or not any(db_path.iterdir()):
+        import importlib
         try:
-            _EMBEDDING_MODEL_INSTANCE = HuggingFaceEmbeddings(model_name=EMBEDDING_MODEL_NAME)
-        except Exception:
-            return None
-    return _EMBEDDING_MODEL_INSTANCE
+            _mod = importlib.import_module("backend.2_ingestion_pipeline" if __package__ else "2_ingestion_pipeline")
+        except ModuleNotFoundError:
+            _mod = importlib.import_module("2_ingestion_pipeline")
+        check_and_ingest_if_empty = _mod.check_and_ingest_if_empty
+        check_and_ingest_if_empty()
+
+    embeddings = get_shared_embeddings()
+    if embeddings is None:
+        return None
+        
+    try:
+        return Chroma(
+            persist_directory=str(db_path),
+            embedding_function=embeddings,
+            collection_name=f"aiseason_{strategy}"
+        )
+    except Exception as e:
+        print(f"[ChromaDB Connection Error] Could not open connection for {strategy}: {e}")
+        return None
 
 def get_vector_store(strategy: str):
     """Retrieves or initializes cached Chroma vector store for a specific chunking strategy."""
-    global _VECTOR_STORE_CACHE
     strategy = strategy.lower().strip()
-    
     if strategy not in ["recursive", "character", "token"]:
         raise ValueError(f"Invalid strategy '{strategy}'. Must be 'recursive', 'character', or 'token'.")
         
-    if strategy not in _VECTOR_STORE_CACHE:
-        db_path = BASE_DIR / f"chroma_{strategy}"
-        if not db_path.exists() or not any(db_path.iterdir()):
-            import importlib
-            try:
-                _mod = importlib.import_module("backend.2_ingestion_pipeline" if __package__ else "2_ingestion_pipeline")
-            except ModuleNotFoundError:
-                _mod = importlib.import_module("2_ingestion_pipeline")
-            check_and_ingest_if_empty = _mod.check_and_ingest_if_empty
-            check_and_ingest_if_empty()
-
-        embeddings = get_shared_embeddings()
-        if embeddings is None:
-            return None
-            
-        try:
-            _VECTOR_STORE_CACHE[strategy] = Chroma(
-                persist_directory=str(db_path),
-                embedding_function=embeddings,
-                collection_name=f"aiseason_{strategy}"
-            )
-        except Exception:
-            return None
-        
-    return _VECTOR_STORE_CACHE[strategy]
+    return _get_cached_chroma_connection(strategy)
 
 def generate_mock_retrieval_chunks(query: str, strategy: str, method: str, k: int = 3) -> List[Dict[str, Any]]:
     """Query-aware simulated retrieval excerpts with distinct target domains."""

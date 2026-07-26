@@ -1,11 +1,12 @@
 """
 Stage 2: Multi-Chunking & Vector Index Ingestion Pipeline
 Executes three independent chunking strategies across loaded documents and persists them into 3 distinct ChromaDB vector databases.
-Supports auto-bootstrapping for seamless server deployment on Render and graceful offline bypass.
+Supports auto-bootstrapping for seamless server deployment on Render and graceful offline bypass with strict memory caching.
 """
 
 import os
 import shutil
+import functools
 from pathlib import Path
 from typing import List
 
@@ -34,8 +35,9 @@ CHROMA_TOKEN_DIR = BASE_DIR / "chroma_token"
 
 EMBEDDING_MODEL_NAME = os.getenv("EMBEDDING_MODEL", "sentence-transformers/all-MiniLM-L6-v2")
 
+@functools.lru_cache(maxsize=1)
 def get_embedding_model():
-    """Initializes local HuggingFace embedding generator (384 dimensions)."""
+    """Initializes local HuggingFace embedding generator (384 dimensions) with LRU caching."""
     return HuggingFaceEmbeddings(model_name=EMBEDDING_MODEL_NAME)
 
 def ingest_strategy(documents, splitter, output_dir: Path, strategy_name: str, embedding_model):

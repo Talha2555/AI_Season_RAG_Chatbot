@@ -1,11 +1,22 @@
 """
 FastAPI REST Server for AI Season 6-Way RAG Matrix
 Features automatic vector DB bootstrapping on server startup and clean CORS configuration
-for seamless deployment across Render and Vercel.
+for seamless deployment across Render and Vercel with strict 512MB RAM optimization.
 """
 
 import os
+os.environ["OMP_NUM_THREADS"] = "1"
+os.environ["MKL_NUM_THREADS"] = "1"
+os.environ["OPENBLAS_NUM_THREADS"] = "1"
+os.environ["VECLIB_MAXIMUM_THREADS"] = "1"
+os.environ["NUMEXPR_NUM_THREADS"] = "1"
+os.environ["TOKENIZERS_PARALLELISM"] = "false"
+
+import torch
+torch.set_num_threads(1)
+
 import uvicorn
+import functools
 from pathlib import Path
 from fastapi import FastAPI, HTTPException, status
 from fastapi.middleware.cors import CORSMiddleware
@@ -20,16 +31,23 @@ if _dir not in sys.path:
 
 try:
     _mod_rag = importlib.import_module("backend.rag" if __package__ else "rag")
+    _mod_ret = importlib.import_module("backend.3_retrieval_pipeline" if __package__ else "3_retrieval_pipeline")
     _mod_ing = importlib.import_module("backend.2_ingestion_pipeline" if __package__ else "2_ingestion_pipeline")
     _mod_gen = importlib.import_module("backend.4_answer_generation" if __package__ else "4_answer_generation")
 except ModuleNotFoundError:
     _mod_rag = importlib.import_module("rag")
+    _mod_ret = importlib.import_module("3_retrieval_pipeline")
     _mod_ing = importlib.import_module("2_ingestion_pipeline")
     _mod_gen = importlib.import_module("4_answer_generation")
 
 query_matrix = _mod_rag.query_matrix
 check_and_ingest_if_empty = _mod_ing.check_and_ingest_if_empty
 is_mock_mode_active = _mod_gen.is_mock_mode_active
+
+@functools.lru_cache(maxsize=3)
+def get_lazy_vector_store(strategy: str):
+    """Lazy-loaded helper accessing cached Chroma DB collection connections without startup overhead."""
+    return _mod_ret.get_vector_store(strategy)
 
 app = FastAPI(
     title="AI Season Knowledge Assistant RAG API",
@@ -58,6 +76,7 @@ async def startup_bootstrap_check():
     """
     print("=" * 70)
     print("AI Season RAG Backend Server Startup — Auto-Bootstrap Check")
+    print(f"PyTorch Thread Limit Constrained to: {torch.get_num_threads()} Thread(s)")
     print("=" * 70)
     try:
         check_and_ingest_if_empty()
@@ -83,7 +102,8 @@ async def health_check():
     return {
         "status": "healthy",
         "inference_engine": "Mock Inference Mode" if mock_active else "Groq Llama-3.1-8B-Instant",
-        "vector_stores": ["chroma_recursive", "chroma_character", "chroma_token"]
+        "vector_stores": ["chroma_recursive", "chroma_character", "chroma_token"],
+        "threads": torch.get_num_threads()
     }
 
 @app.post("/api/chat", summary="Execute 6-Way RAG Comparison", tags=["Inference"])
