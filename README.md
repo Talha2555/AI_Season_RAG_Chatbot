@@ -187,12 +187,15 @@ The application follows a resilient **Split-Stack Architecture**, engineered for
 2. Select **New Web Service** and bind your GitHub repository.
 3. Configure target Build and Execution settings:
    * **Root Directory**: `backend`
-   * **Build Command**: `pip install -r requirements.txt`
+   * **Build Command**: `pip install torch --index-url https://download.pytorch.org/whl/cpu && pip install -r requirements.txt` *(Note: Using the CPU-only PyTorch wheel reduces build time from 15 minutes to < 2 minutes)*
    * **Start Command**: `uvicorn app:app --host 0.0.0.0 --port $PORT`
-4. Under **Environment Variables**, insert your `GROQ_API_KEY` and `EMBEDDING_MODEL`.
+4. Under **Environment Variables**, insert the following:
+   * `GROQ_API_KEY`: `your_actual_groq_api_key_here`
+   * `EMBEDDING_MODEL`: `sentence-transformers/all-MiniLM-L6-v2`
+   * `MALLOC_TRIM_THRESHOLD_`: `100000` *(Critical for preventing out-of-memory crashes on the 512MB Free Tier)*
 5. Deploy Web Service!
    > [!IMPORTANT]
-   > **Auto-Bootstrapping**: Because local ChromaDB folders (`chroma_*`) are ignored via `.gitignore` to keep builds lightweight, `app.py` automatically detects empty database paths on Render startup and executes Stage 2 (`2_ingestion_pipeline.py`) seamlessly before receiving HTTP traffic!
+   > **Auto-Bootstrapping**: Because local ChromaDB folders (`chroma_*`) are ignored via `.gitignore`, `app.py` automatically detects empty database paths on Render startup and executes Stage 2 (`2_ingestion_pipeline.py`) seamlessly before receiving HTTP traffic!
 
 ### Frontend Deployment (Vercel)
 1. Register and log into [Vercel](https://vercel.com/).
