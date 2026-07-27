@@ -3,6 +3,7 @@ import axios from 'axios';
 import { PanelLeft } from 'lucide-react';
 import StrategyLegend from './components/StrategyLegend';
 import MatrixGrid from './components/MatrixGrid';
+import { Analytics } from '@vercel/analytics/react';
 
 // Define target API URL (supports Vite dev server proxy or Vercel environment mapping)
 const rawBaseUrl = import.meta.env.VITE_API_BASE_URL || "https://ai-season-rag-backend.onrender.com";
@@ -122,6 +123,7 @@ export default function App() {
           error={error}
         />
       </div>
+      <Analytics />
     </div>
   );
 }
