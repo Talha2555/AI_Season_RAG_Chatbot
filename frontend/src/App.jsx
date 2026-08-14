@@ -97,7 +97,7 @@ export default function App() {
         <div className="flex items-center gap-2 sm:gap-3 shrink-0">
           <div className="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/80 border border-slate-200 text-xs text-slate-700 shadow-sm shadow-slate-200/50">
             <span className="w-2 h-2 rounded-full bg-indigo-500 animate-pulse"></span>
-            <span className="font-mono text-[11px] font-bold tracking-tight text-slate-800">Llama-3.1-8B-Instant</span>
+            <span className="font-mono text-[11px] font-bold tracking-tight text-slate-800">GPT-OSS-20B</span>
           </div>
           <button title="System Notifications" className="p-2 text-slate-500 hover:text-violet-600 hover:bg-violet-50 rounded-xl transition-colors relative cursor-pointer">
             <span className="material-symbols-outlined text-[22px]" data-icon="notifications">notifications</span>

@@ -117,7 +117,7 @@ async def query_matrix(query: str) -> Dict[str, Any]:
     response = {
         "status": "success",
         "query": query,
-        "execution_mode": "mock_inference" if mock_mode else "groq_llama_3.1_8b_instant",
+        "execution_mode": "mock_inference" if mock_mode else "groq_gpt_oss_20b",
         "total_latency_ms": total_elapsed_ms,
         "timestamp_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         "matrix": list(matrix_results)

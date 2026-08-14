@@ -1,6 +1,6 @@
 """
 Stage 4: Answer Generation & Pipeline Critique Engine
-Synthesizes direct, query-aware answers using Groq's Llama-3.1-8B-Instant model over retrieved chunks.
+Synthesizes direct, query-aware answers using Groq's openai/gpt-oss-20b model over retrieved chunks.
 Includes dynamic, strategy-differentiated 'Mock Inference Mode' that demonstrates architectural behavior differences across the 6 RAG combinations.
 """
 
@@ -15,7 +15,7 @@ from dotenv import load_dotenv
 load_dotenv()
 
 GROQ_API_KEY = os.getenv("GROQ_API_KEY", "").strip()
-GROQ_MODEL = os.getenv("GROQ_MODEL", "llama-3.1-8b-instant")
+GROQ_MODEL = os.getenv("GROQ_MODEL", "openai/gpt-oss-20b")
 PLACEHOLDER_KEYS = {"your_groq_api_key_here", "your_key_here", "your_groq_key", ""}
 
 def is_mock_mode_active() -> bool:
@@ -119,7 +119,7 @@ def generate_mock_answer(query: str, chunks: List[Any], strategy: str, method: s
 
 def generate_answer(query: str, chunks: List[Any], strategy: str, method: str) -> str:
     """
-    Synthesizes an answer from unique retrieved chunks using Groq Llama-3.1-8B-Instant,
+    Synthesizes an answer from unique retrieved chunks using Groq openai/gpt-oss-20b,
     or falls back to dynamic query-aware Mock Inference Mode if API calls fail or keys are unassigned.
     """
     if is_mock_mode_active():

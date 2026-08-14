@@ -55,7 +55,7 @@ export default function MatrixGrid({ matrixResults, isLoading, activeQuery, onSe
               <span className={`px-2.5 py-0.5 rounded-full text-[11px] font-semibold border ${
                 executionMode.includes("mock") ? "bg-purple-50 text-slate-800 border-purple-200" : "bg-sky-50 text-slate-800 border-sky-200"
               }`}>
-                Engine: {executionMode === "mock_inference" ? "Mock Mode" : "Groq Llama-3.1-8B"}
+                Engine: {executionMode === "mock_inference" ? "Mock Mode" : "Groq GPT-OSS-20B"}
               </span>
             )}
           </div>

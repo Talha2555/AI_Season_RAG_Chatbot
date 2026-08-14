@@ -105,7 +105,7 @@ async def health_check():
     mock_active = is_mock_mode_active()
     return {
         "status": "healthy",
-        "inference_engine": "Mock Inference Mode" if mock_active else "Groq Llama-3.1-8B-Instant",
+        "inference_engine": "Mock Inference Mode" if mock_active else "Groq GPT-OSS-20B",
         "vector_stores": ["chroma_recursive", "chroma_character", "chroma_token"],
         "threads": torch.get_num_threads()
     }
