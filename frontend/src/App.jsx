@@ -205,7 +205,7 @@ function generateOfflineFallback(query) {
       label_strategy: "Token: Semantic Units",
       label_method: "Similarity Search",
       answer: getDirectFact("Office hours are Tuesday and Thursday from 10:00 to 11:30 AM PST. These open-format Q&A technical sessions are hosted live online in English by the founder."),
-      insight: "Token chunking aligns directly with Llama-3 tokenization rules, preserving complete technical propositions and timing schedules without overlap clutter.",
+      insight: "Token chunking aligns directly with GPT-OSS-20B tokenization rules, preserving complete technical propositions and timing schedules without overlap clutter.",
       retrieved_chunks: [{ index: 1, quote: "Schedule: Tuesday & Thursday, 10:00 AM - 11:30 AM PST. Format: Q&A technical support hosted by founder.", score: 0.97 }],
       latency_ms: 52,
       chunk_count: 3
