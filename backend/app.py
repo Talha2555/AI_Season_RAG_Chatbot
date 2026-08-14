@@ -69,6 +69,15 @@ class QueryRequest(BaseModel):
     question: str = Field(..., example="When are office hours?", description="The natural language query to evaluate across all 6 RAG pipelines.")
 
 import gc
+import ctypes
+
+def _force_memory_cleanup():
+    """Forces Python garbage collection and returns freed memory arenas back to the OS."""
+    gc.collect()
+    try:
+        ctypes.CDLL("libc.so.6").malloc_trim(0)
+    except Exception:
+        pass
 
 @app.on_event("startup")
 async def startup_bootstrap_check():
@@ -83,7 +92,7 @@ async def startup_bootstrap_check():
         print(f"[Startup Warning] Auto-bootstrap check encountered an issue: {str(e)}")
     finally:
         # Force immediate RAM cleanup after startup checks finish
-        gc.collect()
+        _force_memory_cleanup()
         if torch.cuda.is_available():
             torch.cuda.empty_cache()
 
@@ -102,13 +111,7 @@ async def root():
 
 @app.get("/health", summary="Health Check & System Status", tags=["System"])
 async def health_check():
-    mock_active = is_mock_mode_active()
-    return {
-        "status": "healthy",
-        "inference_engine": "Mock Inference Mode" if mock_active else "Groq GPT-OSS-20B",
-        "vector_stores": ["chroma_recursive", "chroma_character", "chroma_token"],
-        "threads": torch.get_num_threads()
-    }
+    return {"status": "ok"}
 
 @app.post("/api/chat", summary="Execute 6-Way RAG Comparison", tags=["Inference"])
 async def handle_chat_matrix(request: QueryRequest):
@@ -129,6 +132,8 @@ async def handle_chat_matrix(request: QueryRequest):
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
             detail=f"Pipeline inference failure: {str(e)}"
         )
+    finally:
+        _force_memory_cleanup()
 
 if __name__ == "__main__":
     port = int(os.getenv("PORT", 8000))

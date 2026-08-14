@@ -7,6 +7,7 @@ using Python asyncio to provide real-time side-by-side performance evaluation.
 import time
 import asyncio
 import gc
+import ctypes
 from typing import List, Dict, Any
 
 import importlib
@@ -123,8 +124,12 @@ async def query_matrix(query: str) -> Dict[str, Any]:
         "matrix": list(matrix_results)
     }
     
-    # 3. Explicitly invoke garbage collector after building response dictionary
+    # 3. Explicitly invoke garbage collector and release OS memory buffers
     gc.collect()
+    try:
+        ctypes.CDLL("libc.so.6").malloc_trim(0)
+    except Exception:
+        pass
     
     return response
 
